@@ -1,16 +1,22 @@
 package rs.projekat379;
+
 import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
+import java.util.Optional;
 import rs.projekat379.config.Baza;
+import rs.projekat379.dao.VoziloDao;
+import rs.projekat379.model.Vozilo;
 
 public class ProveraVeze {
     public static void main(String[] args) throws Exception {
-        try (Connection c = Baza.izvor().getConnection();
-             PreparedStatement ps = c.prepareStatement("SELECT COUNT(*) FROM vozilo");
-             ResultSet rs = ps.executeQuery()) {
-            rs.next();
-            System.out.println("Broj vozila u bazi: " + rs.getInt(1));
+        VoziloDao dao = new VoziloDao();
+        try (Connection c = Baza.izvor().getConnection()) {
+            Optional<Vozilo> v = dao.nadjiPoId(c, 1);
+            if (v.isPresent()) {
+                System.out.println(v.get().getRegistracija() + " "
+                    + v.get().getMarka() + " " + v.get().getModel());
+            } else {
+                System.out.println("Vozilo ne postoji");
+            }
         }
     }
 }
