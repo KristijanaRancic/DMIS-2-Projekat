@@ -1,22 +1,20 @@
 package rs.projekat379;
 
-import java.sql.Connection;
-import java.util.Optional;
-import rs.projekat379.config.Baza;
-import rs.projekat379.dao.VoziloDao;
+import rs.projekat379.exception.NijePronadjenoException;
 import rs.projekat379.model.Vozilo;
+import rs.projekat379.service.VoziloService;
 
 public class ProveraVeze {
-    public static void main(String[] args) throws Exception {
-        VoziloDao dao = new VoziloDao();
-        try (Connection c = Baza.izvor().getConnection()) {
-            Optional<Vozilo> v = dao.nadjiPoId(c, 1);
-            if (v.isPresent()) {
-                System.out.println(v.get().getRegistracija() + " "
-                    + v.get().getMarka() + " " + v.get().getModel());
-            } else {
-                System.out.println("Vozilo ne postoji");
-            }
+    public static void main(String[] args) {
+        VoziloService servis = new VoziloService();
+
+        Vozilo v = servis.nadjiPoId(1);
+        System.out.println(v.getRegistracija() + " " + v.getMarka() + " " + v.getModel());
+
+        try {
+            servis.nadjiPoId(99);
+        } catch (NijePronadjenoException e) {
+            System.out.println("Greska: " + e.getMessage());
         }
     }
 }
