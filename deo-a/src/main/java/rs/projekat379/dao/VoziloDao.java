@@ -4,6 +4,8 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 import rs.projekat379.model.Vozilo;
 
@@ -24,6 +26,60 @@ public class VoziloDao {
                 return Optional.empty();
             }
         }
+    }
+
+    public List<Vozilo> lista(Connection c, String status, String kategorija,
+                              int page, int size) throws SQLException {
+        List<Object> parametri = new ArrayList<>();
+        String uslov = napraviUslov(status, kategorija, parametri);
+        String sql = "SELECT " + KOLONE + " FROM vozilo" + uslov
+                + " ORDER BY id LIMIT ? OFFSET ?";
+        try (PreparedStatement ps = c.prepareStatement(sql)) {
+            int i = postaviParametre(ps, parametri);
+            ps.setInt(i++, size);
+            ps.setInt(i, page * size);
+            try (ResultSet rs = ps.executeQuery()) {
+                List<Vozilo> rezultat = new ArrayList<>();
+                while (rs.next()) {
+                    rezultat.add(izReda(rs));
+                }
+                return rezultat;
+            }
+        }
+    }
+
+    public long broji(Connection c, String status, String kategorija) throws SQLException {
+        List<Object> parametri = new ArrayList<>();
+        String uslov = napraviUslov(status, kategorija, parametri);
+        String sql = "SELECT COUNT(*) FROM vozilo" + uslov;
+        try (PreparedStatement ps = c.prepareStatement(sql)) {
+            postaviParametre(ps, parametri);
+            try (ResultSet rs = ps.executeQuery()) {
+                rs.next();
+                return rs.getLong(1);
+            }
+        }
+    }
+
+    private String napraviUslov(String status, String kategorija, List<Object> parametri) {
+        StringBuilder sb = new StringBuilder();
+        if (status != null) {
+            sb.append(" WHERE status = ?");
+            parametri.add(status);
+        }
+        if (kategorija != null) {
+            sb.append(sb.length() == 0 ? " WHERE" : " AND").append(" kategorija = ?");
+            parametri.add(kategorija);
+        }
+        return sb.toString();
+    }
+
+    private int postaviParametre(PreparedStatement ps, List<Object> parametri) throws SQLException {
+        int i = 1;
+        for (Object p : parametri) {
+            ps.setObject(i++, p);
+        }
+        return i;
     }
 
     private Vozilo izReda(ResultSet rs) throws SQLException {
