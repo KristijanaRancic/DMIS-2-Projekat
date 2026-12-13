@@ -2,10 +2,14 @@ package rs.projekat379.service;
 
 import java.sql.Connection;
 import java.sql.SQLException;
+import java.time.Year;
 import java.util.List;
 import java.util.Set;
 import rs.projekat379.config.Baza;
+import rs.projekat379.config.Pravila;
 import rs.projekat379.dao.VoziloDao;
+import rs.projekat379.dto.VoziloZahtev;
+import rs.projekat379.exception.KonfliktException;
 import rs.projekat379.exception.NevalidanZahtevException;
 import rs.projekat379.exception.NijePronadjenoException;
 import rs.projekat379.model.Stranica;
@@ -44,6 +48,73 @@ public class VoziloService {
             return new Stranica<>(vozila, page, size, ukupno);
         } catch (SQLException e) {
             throw new IllegalStateException("Greska pri radu sa bazom", e);
+        }
+    }
+
+    public Vozilo dodaj(VoziloZahtev z) {
+        validiraj(z);
+
+        Vozilo novo = new Vozilo();
+        novo.setRegistracija(z.getRegistracija().trim().toUpperCase());
+        novo.setMarka(z.getMarka().trim());
+        novo.setModel(z.getModel().trim());
+        novo.setKategorija(z.getKategorija().trim().toUpperCase());
+        novo.setGodinaProizvodnje(z.getGodinaProizvodnje());
+        novo.setStatus("DOSTUPNO");
+        int km = z.getKilometraza() == null ? 0 : z.getKilometraza();
+        novo.setKilometraza(km);
+        novo.setKmPoslednjegServisa(km);
+
+        try (Connection c = Baza.izvor().getConnection()) {
+            c.setAutoCommit(false);
+            try {
+                if (dao.broji(c, null, null) >= Pravila.KAPACITET_VOZILA) {
+                    throw new KonfliktException("Vozni park je pun (najvise "
+                        + Pravila.KAPACITET_VOZILA + " vozila)");
+                }
+                if (dao.postojiRegistracija(c, novo.getRegistracija())) {
+                    throw new KonfliktException("Vozilo sa registracijom "
+                        + novo.getRegistracija() + " vec postoji");
+                }
+                long id = dao.unesi(c, novo);
+                Vozilo sacuvano = dao.nadjiPoId(c, id).orElseThrow();
+                c.commit();
+                return sacuvano;
+            } catch (RuntimeException | SQLException e) {
+                c.rollback();
+                throw e;
+            }
+        } catch (SQLException e) {
+            throw new IllegalStateException("Greska pri radu sa bazom", e);
+        }
+    }
+
+    private void validiraj(VoziloZahtev z) {
+        if (z == null) {
+            throw new NevalidanZahtevException("Telo zahteva je prazno");
+        }
+        tekst(z.getRegistracija(), "registracija", 20);
+        tekst(z.getMarka(), "marka", 50);
+        tekst(z.getModel(), "model", 50);
+        tekst(z.getKategorija(), "kategorija", 20);
+        int najvisa = Year.now().getValue() + 1;
+        Integer godina = z.getGodinaProizvodnje();
+        if (godina == null || godina < 1990 || godina > najvisa) {
+            throw new NevalidanZahtevException(
+                "godinaProizvodnje mora biti izmedju 1990 i " + najvisa);
+        }
+        if (z.getKilometraza() != null && z.getKilometraza() < 0) {
+            throw new NevalidanZahtevException("kilometraza ne sme biti negativna");
+        }
+    }
+
+    private void tekst(String vrednost, String naziv, int maks) {
+        if (vrednost == null || vrednost.isBlank()) {
+            throw new NevalidanZahtevException(naziv + " je obavezno polje");
+        }
+        if (vrednost.trim().length() > maks) {
+            throw new NevalidanZahtevException(
+                naziv + " moze imati najvise " + maks + " znakova");
         }
     }
 }

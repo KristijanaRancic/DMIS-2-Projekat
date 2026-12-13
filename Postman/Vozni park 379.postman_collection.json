@@ -1,0 +1,212 @@
+{
+  "info": {
+    "_postman_id": "69b09c31-6871-4b00-a1f5-aad0c40b6f0b",
+    "name": "Vozni park 379",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60149549",
+    "_collection_link": "https://go.postman.co/collection/60149549-69b09c31-6871-4b00-a1f5-aad0c40b6f0b?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "POST vozilo - nevalidna godina",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"registracija\": \"KG-379-GH\",\r\n  \"marka\": \"Opel\",\r\n  \"model\": \"Corsa\",\r\n  \"kategorija\": \"MALI\",\r\n  \"godinaProizvodnje\": 1800,\r\n  \"kilometraza\": 5000\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/vozila",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "vozila"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET lista vozila",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/vozila",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "vozila"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET filter po kategoriji",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/vozila?kategorija=MALI",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "vozila"
+          ],
+          "query": [
+            {
+              "key": "kategorija",
+              "value": "MALI"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET vozilo po id-u",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/vozila/1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "vozila",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET vozilo ne postoji",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/vozila/99",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "vozila",
+            "99"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET nevalidna velicina strane",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/vozila?size=0",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "vozila"
+          ],
+          "query": [
+            {
+              "key": "size",
+              "value": "0"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "POST dodaj vozilo",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"registracija\": \"KG-379-IJ\",\r\n  \"marka\": \"Peugeot\",\r\n  \"model\": \"208\",\r\n  \"kategorija\": \"MALI\",\r\n  \"godinaProizvodnje\": 2019,\r\n  \"kilometraza\": 8000\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/vozila",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "vozila"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "POST dodaj duplikat",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"registracija\": \"KG-379-AB\",\r\n  \"marka\": \"Renault\",\r\n  \"model\": \"Clio\",\r\n  \"kategorija\": \"MALI\",\r\n  \"godinaProizvodnje\": 2020,\r\n  \"kilometraza\": 13500\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/vozila",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "vozila"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

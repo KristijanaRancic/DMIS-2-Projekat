@@ -4,9 +4,11 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+
 import rs.projekat379.model.Vozilo;
 
 public class VoziloDao {
@@ -80,6 +82,38 @@ public class VoziloDao {
             ps.setObject(i++, p);
         }
         return i;
+    }
+    
+    public boolean postojiRegistracija(Connection c, String registracija) throws SQLException {
+        String sql = "SELECT COUNT(*) FROM vozilo WHERE registracija = ?";
+        try (PreparedStatement ps = c.prepareStatement(sql)) {
+            ps.setString(1, registracija);
+            try (ResultSet rs = ps.executeQuery()) {
+                rs.next();
+                return rs.getLong(1) > 0;
+            }
+        }
+    }
+
+    public long unesi(Connection c, Vozilo v) throws SQLException {
+        String sql = "INSERT INTO vozilo (registracija, marka, model, kategorija, "
+                + "godina_proizvodnje, status, kilometraza, km_poslednjeg_servisa) "
+                + "VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+        try (PreparedStatement ps = c.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+            ps.setString(1, v.getRegistracija());
+            ps.setString(2, v.getMarka());
+            ps.setString(3, v.getModel());
+            ps.setString(4, v.getKategorija());
+            ps.setInt(5, v.getGodinaProizvodnje());
+            ps.setString(6, v.getStatus());
+            ps.setInt(7, v.getKilometraza());
+            ps.setInt(8, v.getKmPoslednjegServisa());
+            ps.executeUpdate();
+            try (ResultSet kljucevi = ps.getGeneratedKeys()) {
+                kljucevi.next();
+                return kljucevi.getLong(1);
+            }
+        }
     }
 
     private Vozilo izReda(ResultSet rs) throws SQLException {

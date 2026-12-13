@@ -1,14 +1,21 @@
 package rs.projekat379.rest;
 
+import jakarta.ws.rs.Consumes;
 import jakarta.ws.rs.DefaultValue;
 import jakarta.ws.rs.GET;
+import jakarta.ws.rs.POST;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.PathParam;
 import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.QueryParam;
+import jakarta.ws.rs.core.Context;
 import jakarta.ws.rs.core.MediaType;
+import jakarta.ws.rs.core.Response;
+import jakarta.ws.rs.core.UriInfo;
+import java.net.URI;
 import java.util.List;
 import rs.projekat379.dto.VoziloDto;
+import rs.projekat379.dto.VoziloZahtev;
 import rs.projekat379.model.Stranica;
 import rs.projekat379.model.Vozilo;
 import rs.projekat379.service.VoziloService;
@@ -33,5 +40,13 @@ public class VoziloResource {
     @Path("/{id}")
     public VoziloDto nadji(@PathParam("id") long id) {
         return VoziloDto.iz(servis.nadjiPoId(id));
+    }
+
+    @POST
+    @Consumes(MediaType.APPLICATION_JSON)
+    public Response dodaj(VoziloZahtev zahtev, @Context UriInfo uriInfo) {
+        Vozilo v = servis.dodaj(zahtev);
+        URI lokacija = uriInfo.getAbsolutePathBuilder().path(String.valueOf(v.getId())).build();
+        return Response.created(lokacija).entity(VoziloDto.iz(v)).build();
     }
 }
