@@ -1,8 +1,8 @@
 package rs.projekat379.exception;
 
-public class NijePronadjenoException extends RuntimeException {
+public class NijePronadjenoException extends PoslovnaGreska {
 
     public NijePronadjenoException(String poruka) {
-        super(poruka);
+        super(404, "NIJE_PRONADJENO", poruka);
     }
 }
