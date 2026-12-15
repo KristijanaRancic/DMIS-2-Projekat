@@ -1,0 +1,65 @@
+Test konkurentnosti - indeks 379 - Deo A
+Datum: 2026-12-15T09:37:06.226022600
+Zastita: OPTIMISTICKA
+Pauza izmedju provere i upisa (ms): 50
+Broj istovremenih zahteva: 50
+Vozilo: 2, termin: 2027-08-01T08:00:00 - 2027-08-03T08:00:00
+Korisnici: test379.k01 .. test379.k50
+
+zahtev 01 korisnik 4 -> 409 {"status":409,"greska":"KONFLIKT","poruka":"Vozilo je vec rezervisano u trazenom terminu"}
+zahtev 02 korisnik 5 -> 409 {"status":409,"greska":"KONFLIKT","poruka":"Vozilo je u medjuvremenu izmenjeno (konflikt verzije)"}
+zahtev 03 korisnik 6 -> 409 {"status":409,"greska":"KONFLIKT","poruka":"Vozilo je vec rezervisano u trazenom terminu"}
+zahtev 04 korisnik 7 -> 409 {"status":409,"greska":"KONFLIKT","poruka":"Vozilo je vec rezervisano u trazenom terminu"}
+zahtev 05 korisnik 8 -> 409 {"status":409,"greska":"KONFLIKT","poruka":"Vozilo je vec rezervisano u trazenom terminu"}
+zahtev 06 korisnik 9 -> 201 {"id":8,"voziloId":2,"korisnikId":9,"terminOd":"2027-08-01T08:00:00","terminDo":"2027-08-03T08:00:00","status":"AKTIVNA","kilometrazaPriVrac...
+zahtev 07 korisnik 10 -> 409 {"status":409,"greska":"KONFLIKT","poruka":"Vozilo je vec rezervisano u trazenom terminu"}
+zahtev 08 korisnik 11 -> 409 {"status":409,"greska":"KONFLIKT","poruka":"Vozilo je vec rezervisano u trazenom terminu"}
+zahtev 09 korisnik 12 -> 409 {"status":409,"greska":"KONFLIKT","poruka":"Vozilo je vec rezervisano u trazenom terminu"}
+zahtev 10 korisnik 13 -> 409 {"status":409,"greska":"KONFLIKT","poruka":"Vozilo je vec rezervisano u trazenom terminu"}
+zahtev 11 korisnik 14 -> 409 {"status":409,"greska":"KONFLIKT","poruka":"Vozilo je vec rezervisano u trazenom terminu"}
+zahtev 12 korisnik 15 -> 409 {"status":409,"greska":"KONFLIKT","poruka":"Vozilo je vec rezervisano u trazenom terminu"}
+zahtev 13 korisnik 16 -> 409 {"status":409,"greska":"KONFLIKT","poruka":"Vozilo je vec rezervisano u trazenom terminu"}
+zahtev 14 korisnik 17 -> 409 {"status":409,"greska":"KONFLIKT","poruka":"Vozilo je vec rezervisano u trazenom terminu"}
+zahtev 15 korisnik 18 -> 409 {"status":409,"greska":"KONFLIKT","poruka":"Vozilo je vec rezervisano u trazenom terminu"}
+zahtev 16 korisnik 19 -> 409 {"status":409,"greska":"KONFLIKT","poruka":"Vozilo je vec rezervisano u trazenom terminu"}
+zahtev 17 korisnik 20 -> 409 {"status":409,"greska":"KONFLIKT","poruka":"Vozilo je vec rezervisano u trazenom terminu"}
+zahtev 18 korisnik 21 -> 409 {"status":409,"greska":"KONFLIKT","poruka":"Vozilo je vec rezervisano u trazenom terminu"}
+zahtev 19 korisnik 22 -> 409 {"status":409,"greska":"KONFLIKT","poruka":"Vozilo je u medjuvremenu izmenjeno (konflikt verzije)"}
+zahtev 20 korisnik 23 -> 409 {"status":409,"greska":"KONFLIKT","poruka":"Vozilo je vec rezervisano u trazenom terminu"}
+zahtev 21 korisnik 24 -> 409 {"status":409,"greska":"KONFLIKT","poruka":"Vozilo je vec rezervisano u trazenom terminu"}
+zahtev 22 korisnik 25 -> 409 {"status":409,"greska":"KONFLIKT","poruka":"Vozilo je vec rezervisano u trazenom terminu"}
+zahtev 23 korisnik 26 -> 409 {"status":409,"greska":"KONFLIKT","poruka":"Vozilo je vec rezervisano u trazenom terminu"}
+zahtev 24 korisnik 27 -> 409 {"status":409,"greska":"KONFLIKT","poruka":"Vozilo je vec rezervisano u trazenom terminu"}
+zahtev 25 korisnik 28 -> 409 {"status":409,"greska":"KONFLIKT","poruka":"Vozilo je vec rezervisano u trazenom terminu"}
+zahtev 26 korisnik 29 -> 409 {"status":409,"greska":"KONFLIKT","poruka":"Vozilo je vec rezervisano u trazenom terminu"}
+zahtev 27 korisnik 30 -> 409 {"status":409,"greska":"KONFLIKT","poruka":"Vozilo je vec rezervisano u trazenom terminu"}
+zahtev 28 korisnik 31 -> 409 {"status":409,"greska":"KONFLIKT","poruka":"Vozilo je vec rezervisano u trazenom terminu"}
+zahtev 29 korisnik 32 -> 409 {"status":409,"greska":"KONFLIKT","poruka":"Vozilo je vec rezervisano u trazenom terminu"}
+zahtev 30 korisnik 33 -> 409 {"status":409,"greska":"KONFLIKT","poruka":"Vozilo je vec rezervisano u trazenom terminu"}
+zahtev 31 korisnik 34 -> 409 {"status":409,"greska":"KONFLIKT","poruka":"Vozilo je vec rezervisano u trazenom terminu"}
+zahtev 32 korisnik 35 -> 409 {"status":409,"greska":"KONFLIKT","poruka":"Vozilo je vec rezervisano u trazenom terminu"}
+zahtev 33 korisnik 36 -> 409 {"status":409,"greska":"KONFLIKT","poruka":"Vozilo je vec rezervisano u trazenom terminu"}
+zahtev 34 korisnik 37 -> 409 {"status":409,"greska":"KONFLIKT","poruka":"Vozilo je vec rezervisano u trazenom terminu"}
+zahtev 35 korisnik 38 -> 409 {"status":409,"greska":"KONFLIKT","poruka":"Vozilo je vec rezervisano u trazenom terminu"}
+zahtev 36 korisnik 39 -> 409 {"status":409,"greska":"KONFLIKT","poruka":"Vozilo je vec rezervisano u trazenom terminu"}
+zahtev 37 korisnik 40 -> 409 {"status":409,"greska":"KONFLIKT","poruka":"Vozilo je vec rezervisano u trazenom terminu"}
+zahtev 38 korisnik 41 -> 409 {"status":409,"greska":"KONFLIKT","poruka":"Vozilo je vec rezervisano u trazenom terminu"}
+zahtev 39 korisnik 42 -> 409 {"status":409,"greska":"KONFLIKT","poruka":"Vozilo je vec rezervisano u trazenom terminu"}
+zahtev 40 korisnik 43 -> 409 {"status":409,"greska":"KONFLIKT","poruka":"Vozilo je vec rezervisano u trazenom terminu"}
+zahtev 41 korisnik 44 -> 409 {"status":409,"greska":"KONFLIKT","poruka":"Vozilo je vec rezervisano u trazenom terminu"}
+zahtev 42 korisnik 45 -> 409 {"status":409,"greska":"KONFLIKT","poruka":"Vozilo je vec rezervisano u trazenom terminu"}
+zahtev 43 korisnik 46 -> 409 {"status":409,"greska":"KONFLIKT","poruka":"Vozilo je vec rezervisano u trazenom terminu"}
+zahtev 44 korisnik 47 -> 409 {"status":409,"greska":"KONFLIKT","poruka":"Vozilo je vec rezervisano u trazenom terminu"}
+zahtev 45 korisnik 48 -> 409 {"status":409,"greska":"KONFLIKT","poruka":"Vozilo je vec rezervisano u trazenom terminu"}
+zahtev 46 korisnik 49 -> 409 {"status":409,"greska":"KONFLIKT","poruka":"Vozilo je vec rezervisano u trazenom terminu"}
+zahtev 47 korisnik 50 -> 409 {"status":409,"greska":"KONFLIKT","poruka":"Vozilo je vec rezervisano u trazenom terminu"}
+zahtev 48 korisnik 51 -> 409 {"status":409,"greska":"KONFLIKT","poruka":"Vozilo je vec rezervisano u trazenom terminu"}
+zahtev 49 korisnik 52 -> 409 {"status":409,"greska":"KONFLIKT","poruka":"Vozilo je u medjuvremenu izmenjeno (konflikt verzije)"}
+zahtev 50 korisnik 53 -> 409 {"status":409,"greska":"KONFLIKT","poruka":"Vozilo je vec rezervisano u trazenom terminu"}
+
+Uspesnih (201): 1
+Odbijenih (409): 49
+Ostalo: 0
+Trajanje (ms): 882
+Stanje u bazi: aktivnih rezervacija za vozilo 2 = 1, parova koji se preklapaju = 0
+Zakljucak: ISPRAVNO: nema dvostruke rezervacije
