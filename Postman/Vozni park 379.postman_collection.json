@@ -1,212 +1,1688 @@
 {
   "info": {
-    "_postman_id": "69b09c31-6871-4b00-a1f5-aad0c40b6f0b",
     "name": "Vozni park 379",
-    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "_exporter_id": "60149549",
-    "_collection_link": "https://go.postman.co/collection/60149549-69b09c31-6871-4b00-a1f5-aad0c40b6f0b?source=collection_link"
+    "description": "Pre pokretanja uvezi sql/sema.sql. Pokretati redom (Collection Runner). Isti zahtevi prolaze nad Delom A i Delom B (promeni samo baseUrl).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [
     {
-      "name": "POST vozilo - nevalidna godina",
-      "request": {
-        "method": "POST",
-        "header": [],
-        "body": {
-          "mode": "raw",
-          "raw": "{\r\n  \"registracija\": \"KG-379-GH\",\r\n  \"marka\": \"Opel\",\r\n  \"model\": \"Corsa\",\r\n  \"kategorija\": \"MALI\",\r\n  \"godinaProizvodnje\": 1800,\r\n  \"kilometraza\": 5000\r\n}",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
-        },
-        "url": {
-          "raw": "http://localhost:8080/api/vozila",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "8080",
-          "path": [
-            "api",
-            "vozila"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "GET lista vozila",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "http://localhost:8080/api/vozila",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "8080",
-          "path": [
-            "api",
-            "vozila"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "GET filter po kategoriji",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "http://localhost:8080/api/vozila?kategorija=MALI",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "8080",
-          "path": [
-            "api",
-            "vozila"
-          ],
-          "query": [
+      "name": "Info",
+      "item": [
+        {
+          "name": "Provera aktivne varijante zastite",
+          "event": [
             {
-              "key": "kategorija",
-              "value": "MALI"
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status je 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
             }
-          ]
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/info",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "info"
+              ]
+            }
+          }
         }
-      },
-      "response": []
+      ]
     },
     {
-      "name": "GET vozilo po id-u",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "http://localhost:8080/api/vozila/1",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "8080",
-          "path": [
-            "api",
-            "vozila",
-            "1"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "GET vozilo ne postoji",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "http://localhost:8080/api/vozila/99",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "8080",
-          "path": [
-            "api",
-            "vozila",
-            "99"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "GET nevalidna velicina strane",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "http://localhost:8080/api/vozila?size=0",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "8080",
-          "path": [
-            "api",
-            "vozila"
-          ],
-          "query": [
+      "name": "Vozila",
+      "item": [
+        {
+          "name": "Lista vozila",
+          "event": [
             {
-              "key": "size",
-              "value": "0"
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status je 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
             }
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "POST dodaj vozilo",
-      "request": {
-        "method": "POST",
-        "header": [],
-        "body": {
-          "mode": "raw",
-          "raw": "{\r\n  \"registracija\": \"KG-379-IJ\",\r\n  \"marka\": \"Peugeot\",\r\n  \"model\": \"208\",\r\n  \"kategorija\": \"MALI\",\r\n  \"godinaProizvodnje\": 2019,\r\n  \"kilometraza\": 8000\r\n}",
-          "options": {
-            "raw": {
-              "language": "json"
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/vozila",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "vozila"
+              ]
             }
           }
         },
-        "url": {
-          "raw": "http://localhost:8080/api/vozila",
-          "protocol": "http",
-          "host": [
-            "localhost"
+        {
+          "name": "Lista vozila filtrirana po statusu sa stranicenjem",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status je 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
           ],
-          "port": "8080",
-          "path": [
-            "api",
-            "vozila"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "POST dodaj duplikat",
-      "request": {
-        "method": "POST",
-        "header": [],
-        "body": {
-          "mode": "raw",
-          "raw": "{\r\n  \"registracija\": \"KG-379-AB\",\r\n  \"marka\": \"Renault\",\r\n  \"model\": \"Clio\",\r\n  \"kategorija\": \"MALI\",\r\n  \"godinaProizvodnje\": 2020,\r\n  \"kilometraza\": 13500\r\n}",
-          "options": {
-            "raw": {
-              "language": "json"
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/vozila?status=DOSTUPNO&page=0&size=5",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "vozila"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "DOSTUPNO"
+                },
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "5"
+                }
+              ]
             }
           }
         },
-        "url": {
-          "raw": "http://localhost:8080/api/vozila",
-          "protocol": "http",
-          "host": [
-            "localhost"
+        {
+          "name": "Lista vozila filtrirana po kategoriji",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status je 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
           ],
-          "port": "8080",
-          "path": [
-            "api",
-            "vozila"
-          ]
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/vozila?kategorija=MALI",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "vozila"
+              ],
+              "query": [
+                {
+                  "key": "kategorija",
+                  "value": "MALI"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Provera nepoznatog statusa u listi vozila",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status je 400\", function () { pm.response.to.have.status(400); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/vozila?status=BLA",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "vozila"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "BLA"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Citanje vozila po id",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status je 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/vozila/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "vozila",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Provera nepostojeceg vozila",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status je 404\", function () { pm.response.to.have.status(404); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/vozila/99",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "vozila",
+                "99"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Dodavanje novog vozila",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status je 201\", function () { pm.response.to.have.status(201); });",
+                  "if (pm.response.code === 201) { pm.collectionVariables.set(\"novoVoziloId\", pm.response.json().id); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/vozila",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "vozila"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"registracija\": \"KG-379-GH\",\n  \"marka\": \"Opel\",\n  \"model\": \"Corsa\",\n  \"kategorija\": \"MALI\",\n  \"godinaProizvodnje\": 2019,\n  \"kilometraza\": 5000\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Provera nevazece godine proizvodnje",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status je 400\", function () { pm.response.to.have.status(400); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/vozila",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "vozila"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"registracija\": \"KG-379-XY\",\n  \"marka\": \"Opel\",\n  \"model\": \"Corsa\",\n  \"kategorija\": \"MALI\",\n  \"godinaProizvodnje\": 1900,\n  \"kilometraza\": 5000\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Provera duplirane registracije",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status je 409\", function () { pm.response.to.have.status(409); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/vozila",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "vozila"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"registracija\": \"KG-379-GH\",\n  \"marka\": \"Opel\",\n  \"model\": \"Astra\",\n  \"kategorija\": \"MALI\",\n  \"godinaProizvodnje\": 2020,\n  \"kilometraza\": 1000\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Izmena vozila",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status je 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/vozila/{{novoVoziloId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "vozila",
+                "{{novoVoziloId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"registracija\": \"KG-379-GH\",\n  \"marka\": \"Opel\",\n  \"model\": \"Corsa Edition\",\n  \"kategorija\": \"MALI\",\n  \"godinaProizvodnje\": 2019\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Provera izmene sa zauzetom registracijom",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status je 409\", function () { pm.response.to.have.status(409); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/vozila/{{novoVoziloId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "vozila",
+                "{{novoVoziloId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"registracija\": \"KG-379-AB\",\n  \"marka\": \"Opel\",\n  \"model\": \"Corsa\",\n  \"kategorija\": \"MALI\",\n  \"godinaProizvodnje\": 2019\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Provera izmene nepostojeceg vozila",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status je 404\", function () { pm.response.to.have.status(404); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/vozila/99",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "vozila",
+                "99"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"registracija\": \"KG-379-ZZ\",\n  \"marka\": \"Opel\",\n  \"model\": \"Corsa\",\n  \"kategorija\": \"MALI\",\n  \"godinaProizvodnje\": 2019\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Brisanje vozila bez istorije",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status je 204\", function () { pm.response.to.have.status(204); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/vozila/{{novoVoziloId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "vozila",
+                "{{novoVoziloId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Provera obrisanog vozila",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status je 404\", function () { pm.response.to.have.status(404); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/vozila/{{novoVoziloId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "vozila",
+                "{{novoVoziloId}}"
+              ]
+            }
+          }
         }
-      },
-      "response": []
+      ]
+    },
+    {
+      "name": "Rezervacije",
+      "item": [
+        {
+          "name": "Uspesna rezervacija vozila",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status je 201\", function () { pm.response.to.have.status(201); });",
+                  "if (pm.response.code === 201) { pm.collectionVariables.set(\"rezId1\", pm.response.json().id); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/rezervacije",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rezervacije"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"voziloId\": 2,\n  \"korisnikId\": 1,\n  \"terminOd\": \"2027-03-01T08:00:00\",\n  \"terminDo\": \"2027-03-03T08:00:00\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Provera preklapanja termina",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status je 409\", function () { pm.response.to.have.status(409); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/rezervacije",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rezervacije"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"voziloId\": 2,\n  \"korisnikId\": 2,\n  \"terminOd\": \"2027-03-02T08:00:00\",\n  \"terminDo\": \"2027-03-04T08:00:00\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Druga aktivna rezervacija korisnika",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status je 201\", function () { pm.response.to.have.status(201); });",
+                  "if (pm.response.code === 201) { pm.collectionVariables.set(\"rezId2\", pm.response.json().id); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/rezervacije",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rezervacije"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"voziloId\": 3,\n  \"korisnikId\": 1,\n  \"terminOd\": \"2027-03-10T08:00:00\",\n  \"terminDo\": \"2027-03-11T08:00:00\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Provera limita aktivnih rezervacija",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status je 409\", function () { pm.response.to.have.status(409); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/rezervacije",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rezervacije"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"voziloId\": 1,\n  \"korisnikId\": 1,\n  \"terminOd\": \"2027-03-20T08:00:00\",\n  \"terminDo\": \"2027-03-21T08:00:00\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Provera predugog termina",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status je 400\", function () { pm.response.to.have.status(400); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/rezervacije",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rezervacije"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"voziloId\": 1,\n  \"korisnikId\": 2,\n  \"terminOd\": \"2027-04-01T08:00:00\",\n  \"terminDo\": \"2027-04-06T08:00:00\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Provera termina u kome je kraj pre pocetka",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status je 400\", function () { pm.response.to.have.status(400); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/rezervacije",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rezervacije"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"voziloId\": 1,\n  \"korisnikId\": 2,\n  \"terminOd\": \"2027-04-03T08:00:00\",\n  \"terminDo\": \"2027-04-01T08:00:00\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Provera nepostojeceg vozila u rezervaciji",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status je 404\", function () { pm.response.to.have.status(404); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/rezervacije",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rezervacije"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"voziloId\": 99,\n  \"korisnikId\": 1,\n  \"terminOd\": \"2027-05-01T08:00:00\",\n  \"terminDo\": \"2027-05-02T08:00:00\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Provera nepostojeceg korisnika u rezervaciji",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status je 404\", function () { pm.response.to.have.status(404); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/rezervacije",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rezervacije"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"voziloId\": 1,\n  \"korisnikId\": 99,\n  \"terminOd\": \"2027-05-01T08:00:00\",\n  \"terminDo\": \"2027-05-02T08:00:00\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Citanje rezervacije po id",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status je 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"status je AKTIVNA\", function () { pm.expect(pm.response.json().status).to.eql(\"AKTIVNA\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/rezervacije/{{rezId1}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rezervacije",
+                "{{rezId1}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Provera nepostojece rezervacije",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status je 404\", function () { pm.response.to.have.status(404); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/rezervacije/9999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rezervacije",
+                "9999"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Provera neispravnog formata datuma",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status je 400\", function () { pm.response.to.have.status(400); });",
+                  "pm.test(\"greska je NEVALIDAN_ZAHTEV\", function () { pm.expect(pm.response.json().greska).to.eql(\"NEVALIDAN_ZAHTEV\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/rezervacije",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rezervacije"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"voziloId\": 1, \"korisnikId\": 1, \"terminOd\": \"danas\", \"terminDo\": \"sutra\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Lista rezervacija korisnika",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status je 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/rezervacije?korisnikId=1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rezervacije"
+              ],
+              "query": [
+                {
+                  "key": "korisnikId",
+                  "value": "1"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Lista aktivnih rezervacija sa stranicenjem",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status je 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/rezervacije?status=AKTIVNA&page=0&size=5",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rezervacije"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "AKTIVNA"
+                },
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "5"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Provera nepoznatog statusa u listi rezervacija",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status je 400\", function () { pm.response.to.have.status(400); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/rezervacije?status=BLA",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rezervacije"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "BLA"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Otkazivanje",
+      "item": [
+        {
+          "name": "Otkazivanje rezervacije",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status je 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"status je OTKAZANA\", function () { pm.expect(pm.response.json().status).to.eql(\"OTKAZANA\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/rezervacije/{{rezId2}}/otkazi",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rezervacije",
+                "{{rezId2}}",
+                "otkazi"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Provera ponovnog otkazivanja",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status je 409\", function () { pm.response.to.have.status(409); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/rezervacije/{{rezId2}}/otkazi",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rezervacije",
+                "{{rezId2}}",
+                "otkazi"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Provera otkazivanja nepostojece rezervacije",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status je 404\", function () { pm.response.to.have.status(404); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/rezervacije/9999/otkazi",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rezervacije",
+                "9999",
+                "otkazi"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Vracanje i servis",
+      "item": [
+        {
+          "name": "Rezervacija vozila 1 za vracanje",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status je 201\", function () { pm.response.to.have.status(201); });",
+                  "if (pm.response.code === 201) { pm.collectionVariables.set(\"rezId3\", pm.response.json().id); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/rezervacije",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rezervacije"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"voziloId\": 1,\n  \"korisnikId\": 1,\n  \"terminOd\": \"2027-04-01T08:00:00\",\n  \"terminDo\": \"2027-04-02T08:00:00\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Provera vracanja sa manjom kilometrazom",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status je 400\", function () { pm.response.to.have.status(400); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/rezervacije/{{rezId3}}/vrati",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rezervacije",
+                "{{rezId3}}",
+                "vrati"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"kilometraza\": 13000\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Vracanje vozila ispod praga servisa",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status je 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"status je VRACENA\", function () { pm.expect(pm.response.json().status).to.eql(\"VRACENA\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/rezervacije/{{rezId3}}/vrati",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rezervacije",
+                "{{rezId3}}",
+                "vrati"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"kilometraza\": 13800\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Provera ponovnog vracanja iste rezervacije",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status je 409\", function () { pm.response.to.have.status(409); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/rezervacije/{{rezId3}}/vrati",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rezervacije",
+                "{{rezId3}}",
+                "vrati"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"kilometraza\": 13900\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Provera statusa vozila ispod praga",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status je 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"status je DOSTUPNO\", function () { pm.expect(pm.response.json().status).to.eql(\"DOSTUPNO\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/vozila/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "vozila",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Druga rezervacija vozila 1",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status je 201\", function () { pm.response.to.have.status(201); });",
+                  "if (pm.response.code === 201) { pm.collectionVariables.set(\"rezId4\", pm.response.json().id); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/rezervacije",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rezervacije"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"voziloId\": 1,\n  \"korisnikId\": 1,\n  \"terminOd\": \"2027-05-01T08:00:00\",\n  \"terminDo\": \"2027-05-02T08:00:00\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Vracanje vozila iznad praga servisa",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status je 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/rezervacije/{{rezId4}}/vrati",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rezervacije",
+                "{{rezId4}}",
+                "vrati"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"kilometraza\": 14200\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Provera automatskog slanja na servis",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status je 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"status je NA_SERVISU\", function () { pm.expect(pm.response.json().status).to.eql(\"NA_SERVISU\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/vozila/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "vozila",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Provera rezervacije vozila na servisu",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status je 409\", function () { pm.response.to.have.status(409); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/rezervacije",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rezervacije"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"voziloId\": 1,\n  \"korisnikId\": 2,\n  \"terminOd\": \"2027-06-01T08:00:00\",\n  \"terminDo\": \"2027-06-02T08:00:00\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Zavrsetak servisa",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status je 204\", function () { pm.response.to.have.status(204); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/servisi/vozilo/1/zavrsi",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "servisi",
+                "vozilo",
+                "1",
+                "zavrsi"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Provera ponovnog zavrsetka servisa",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status je 409\", function () { pm.response.to.have.status(409); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/servisi/vozilo/1/zavrsi",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "servisi",
+                "vozilo",
+                "1",
+                "zavrsi"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Provera statusa vozila posle servisa",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status je 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"status je DOSTUPNO\", function () { pm.expect(pm.response.json().status).to.eql(\"DOSTUPNO\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/vozila/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "vozila",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Provera brisanja vozila sa rezervacijama",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status je 409\", function () { pm.response.to.have.status(409); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/vozila/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "vozila",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Provera nepostojece putanje",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status je 404\", function () { pm.response.to.have.status(404); });",
+                  "pm.test(\"greska je NIJE_PRONADJENO\", function () { pm.expect(pm.response.json().greska).to.eql(\"NIJE_PRONADJENO\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/nepostojece",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "nepostojece"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080/api"
     }
   ]
 }
