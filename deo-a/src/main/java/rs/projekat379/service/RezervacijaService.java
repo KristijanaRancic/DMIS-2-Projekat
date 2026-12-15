@@ -8,7 +8,9 @@ import rs.projekat379.config.Baza;
 import rs.projekat379.config.Pravila;
 import rs.projekat379.dao.KorisnikDao;
 import rs.projekat379.dao.RezervacijaDao;
+import rs.projekat379.dao.ServisDao;
 import rs.projekat379.dao.VoziloDao;
+import rs.projekat379.dto.KilometrazaZahtev;
 import rs.projekat379.dto.RezervacijaZahtev;
 import rs.projekat379.exception.KonfliktException;
 import rs.projekat379.exception.NevalidanZahtevException;
@@ -21,12 +23,12 @@ public class RezervacijaService {
     private final VoziloDao voziloDao = new VoziloDao();
     private final KorisnikDao korisnikDao = new KorisnikDao();
     private final RezervacijaDao rezervacijaDao = new RezervacijaDao();
+    private final ServisDao servisDao = new ServisDao();
 
     public Rezervacija nadjiPoId(long id) {
         try (Connection c = Baza.izvor().getConnection()) {
             return rezervacijaDao.nadjiPoId(c, id)
-                .orElseThrow(() -> new NijePronadjenoException(
-                    "Rezervacija sa id " + id + " ne postoji"));
+                .orElseThrow(() -> nemaRezervacije(id));
         } catch (SQLException e) {
             throw new IllegalStateException("Greska pri radu sa bazom", e);
         }
@@ -52,6 +54,65 @@ public class RezervacijaService {
             if ("40001".equals(e.getSQLState())) {
                 throw new KonfliktException("Istovremena izmena, pokusajte ponovo");
             }
+            throw new IllegalStateException("Greska pri radu sa bazom", e);
+        }
+    }
+
+    public Rezervacija otkazi(long id) {
+        try (Connection c = Baza.izvor().getConnection()) {
+            c.setAutoCommit(false);
+            try {
+                rezervacijaDao.nadjiPoId(c, id).orElseThrow(() -> nemaRezervacije(id));
+                if (!rezervacijaDao.otkazi(c, id)) {
+                    throw new KonfliktException("Rezervacija nije aktivna");
+                }
+                Rezervacija r = rezervacijaDao.nadjiPoId(c, id).orElseThrow();
+                c.commit();
+                return r;
+            } catch (RuntimeException | SQLException e) {
+                c.rollback();
+                throw e;
+            }
+        } catch (SQLException e) {
+            throw new IllegalStateException("Greska pri radu sa bazom", e);
+        }
+    }
+
+    public Rezervacija vrati(long id, KilometrazaZahtev z) {
+        if (z == null || z.getKilometraza() == null || z.getKilometraza() < 0) {
+            throw new NevalidanZahtevException("kilometraza je obavezno polje i ne sme biti negativna");
+        }
+        int km = z.getKilometraza();
+        try (Connection c = Baza.izvor().getConnection()) {
+            c.setAutoCommit(false);
+            try {
+                Rezervacija r = rezervacijaDao.nadjiPoId(c, id).orElseThrow(() -> nemaRezervacije(id));
+                if (!"AKTIVNA".equals(r.getStatus())) {
+                    throw new KonfliktException("Rezervacija nije aktivna");
+                }
+                Vozilo v = voziloDao.nadjiPoIdZakljucaj(c, r.getVoziloId())
+                    .orElseThrow(() -> nemaVozila(r.getVoziloId()));
+                if (km < v.getKilometraza()) {
+                    throw new NevalidanZahtevException("Kilometraza ne sme biti manja od trenutne ("
+                        + v.getKilometraza() + ")");
+                }
+                if (!rezervacijaDao.vrati(c, id, km)) {
+                    throw new KonfliktException("Rezervacija nije aktivna");
+                }
+                String status = v.getStatus();
+                if ("DOSTUPNO".equals(status) && km - v.getKmPoslednjegServisa() >= Pravila.PRAG_SERVISA_KM) {
+                    status = "NA_SERVISU";
+                    servisDao.unesi(c, v.getId(), km, "Automatsko slanje na servis");
+                }
+                voziloDao.azuriraj(c, v.getId(), km, status);
+                Rezervacija rez = rezervacijaDao.nadjiPoId(c, id).orElseThrow();
+                c.commit();
+                return rez;
+            } catch (RuntimeException | SQLException e) {
+                c.rollback();
+                throw e;
+            }
+        } catch (SQLException e) {
             throw new IllegalStateException("Greska pri radu sa bazom", e);
         }
     }
@@ -144,6 +205,10 @@ public class RezervacijaService {
             throw new NevalidanZahtevException("Termin moze trajati najvise "
                 + Pravila.NAJDUZI_TERMIN_DANA + " dana");
         }
+    }
+
+    private NijePronadjenoException nemaRezervacije(long id) {
+        return new NijePronadjenoException("Rezervacija sa id " + id + " ne postoji");
     }
 
     private NijePronadjenoException nemaVozila(long id) {

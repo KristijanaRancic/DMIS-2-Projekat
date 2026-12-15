@@ -135,6 +135,25 @@ public class VoziloDao {
             }
         }
     }
+    
+    public void azuriraj(Connection c, long id, int kilometraza, String status) throws SQLException {
+        String sql = "UPDATE vozilo SET kilometraza = ?, status = ?, version = version + 1 WHERE id = ?";
+        try (PreparedStatement ps = c.prepareStatement(sql)) {
+            ps.setInt(1, kilometraza);
+            ps.setString(2, status);
+            ps.setLong(3, id);
+            ps.executeUpdate();
+        }
+    }
+
+    public void zavrsiServis(Connection c, long id) throws SQLException {
+        String sql = "UPDATE vozilo SET status = 'DOSTUPNO', km_poslednjeg_servisa = kilometraza, "
+                + "version = version + 1 WHERE id = ?";
+        try (PreparedStatement ps = c.prepareStatement(sql)) {
+            ps.setLong(1, id);
+            ps.executeUpdate();
+        }
+    }
 
     private Vozilo izReda(ResultSet rs) throws SQLException {
         Vozilo v = new Vozilo();

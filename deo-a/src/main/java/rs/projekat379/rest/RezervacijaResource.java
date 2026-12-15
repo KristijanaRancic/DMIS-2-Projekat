@@ -11,6 +11,7 @@ import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 import jakarta.ws.rs.core.UriInfo;
 import java.net.URI;
+import rs.projekat379.dto.KilometrazaZahtev;
 import rs.projekat379.dto.RezervacijaDto;
 import rs.projekat379.dto.RezervacijaZahtev;
 import rs.projekat379.model.Rezervacija;
@@ -34,5 +35,18 @@ public class RezervacijaResource {
     @Path("/{id}")
     public RezervacijaDto nadji(@PathParam("id") long id) {
         return RezervacijaDto.iz(servis.nadjiPoId(id));
+    }
+
+    @POST
+    @Path("/{id}/otkazi")
+    public RezervacijaDto otkazi(@PathParam("id") long id) {
+        return RezervacijaDto.iz(servis.otkazi(id));
+    }
+
+    @POST
+    @Path("/{id}/vrati")
+    @Consumes(MediaType.APPLICATION_JSON)
+    public RezervacijaDto vrati(@PathParam("id") long id, KilometrazaZahtev zahtev) {
+        return RezervacijaDto.iz(servis.vrati(id, zahtev));
     }
 }

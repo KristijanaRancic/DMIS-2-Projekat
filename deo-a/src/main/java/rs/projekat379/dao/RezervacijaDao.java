@@ -67,6 +67,24 @@ public class RezervacijaDao {
             }
         }
     }
+    
+    public boolean otkazi(Connection c, long id) throws SQLException {
+        String sql = "UPDATE rezervacija SET status = 'OTKAZANA' WHERE id = ? AND status = 'AKTIVNA'";
+        try (PreparedStatement ps = c.prepareStatement(sql)) {
+            ps.setLong(1, id);
+            return ps.executeUpdate() == 1;
+        }
+    }
+
+    public boolean vrati(Connection c, long id, int kilometraza) throws SQLException {
+        String sql = "UPDATE rezervacija SET status = 'VRACENA', kilometraza_pri_vracanju = ? "
+                + "WHERE id = ? AND status = 'AKTIVNA'";
+        try (PreparedStatement ps = c.prepareStatement(sql)) {
+            ps.setInt(1, kilometraza);
+            ps.setLong(2, id);
+            return ps.executeUpdate() == 1;
+        }
+    }
 
     private Rezervacija izReda(ResultSet rs) throws SQLException {
         Rezervacija r = new Rezervacija();
