@@ -4,6 +4,8 @@ import java.sql.Connection;
 import java.sql.SQLException;
 import java.time.Duration;
 import java.time.LocalDateTime;
+import java.util.List;
+import java.util.Set;
 import rs.projekat379.config.Baza;
 import rs.projekat379.config.Pravila;
 import rs.projekat379.dao.KorisnikDao;
@@ -16,9 +18,13 @@ import rs.projekat379.exception.KonfliktException;
 import rs.projekat379.exception.NevalidanZahtevException;
 import rs.projekat379.exception.NijePronadjenoException;
 import rs.projekat379.model.Rezervacija;
+import rs.projekat379.model.Stranica;
 import rs.projekat379.model.Vozilo;
 
 public class RezervacijaService {
+	
+
+    private static final Set<String> STATUSI = Set.of("AKTIVNA", "OTKAZANA", "VRACENA");
 
     private final VoziloDao voziloDao = new VoziloDao();
     private final KorisnikDao korisnikDao = new KorisnikDao();
@@ -112,6 +118,26 @@ public class RezervacijaService {
                 c.rollback();
                 throw e;
             }
+        } catch (SQLException e) {
+            throw new IllegalStateException("Greska pri radu sa bazom", e);
+        }
+    }
+    
+    public Stranica<Rezervacija> lista(Long korisnikId, Long voziloId, String status, int page, int size) {
+        if (page < 0) {
+            throw new NevalidanZahtevException("page ne sme biti negativan");
+        }
+        if (size < 1 || size > 100) {
+            throw new NevalidanZahtevException("size mora biti izmedju 1 i 100");
+        }
+        if (status != null && !STATUSI.contains(status)) {
+            throw new NevalidanZahtevException(
+                "Nepoznat status: " + status + " (dozvoljeno: AKTIVNA, OTKAZANA, VRACENA)");
+        }
+        try (Connection c = Baza.izvor().getConnection()) {
+            List<Rezervacija> sadrzaj = rezervacijaDao.lista(c, korisnikId, voziloId, status, page, size);
+            long ukupno = rezervacijaDao.broji(c, korisnikId, voziloId, status);
+            return new Stranica<>(sadrzaj, page, size, ukupno);
         } catch (SQLException e) {
             throw new IllegalStateException("Greska pri radu sa bazom", e);
         }

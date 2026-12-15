@@ -154,6 +154,40 @@ public class VoziloDao {
             ps.executeUpdate();
         }
     }
+    
+    public boolean postojiRegistracijaOsimVozila(Connection c, String registracija, long id) throws SQLException {
+        String sql = "SELECT COUNT(*) FROM vozilo WHERE registracija = ? AND id <> ?";
+        try (PreparedStatement ps = c.prepareStatement(sql)) {
+            ps.setString(1, registracija);
+            ps.setLong(2, id);
+            try (ResultSet rs = ps.executeQuery()) {
+                rs.next();
+                return rs.getLong(1) > 0;
+            }
+        }
+    }
+
+    public void azurirajPodatke(Connection c, Vozilo v) throws SQLException {
+        String sql = "UPDATE vozilo SET registracija = ?, marka = ?, model = ?, kategorija = ?, "
+                + "godina_proizvodnje = ?, version = version + 1 WHERE id = ?";
+        try (PreparedStatement ps = c.prepareStatement(sql)) {
+            ps.setString(1, v.getRegistracija());
+            ps.setString(2, v.getMarka());
+            ps.setString(3, v.getModel());
+            ps.setString(4, v.getKategorija());
+            ps.setInt(5, v.getGodinaProizvodnje());
+            ps.setLong(6, v.getId());
+            ps.executeUpdate();
+        }
+    }
+
+    public void obrisi(Connection c, long id) throws SQLException {
+        String sql = "DELETE FROM vozilo WHERE id = ?";
+        try (PreparedStatement ps = c.prepareStatement(sql)) {
+            ps.setLong(1, id);
+            ps.executeUpdate();
+        }
+    }
 
     private Vozilo izReda(ResultSet rs) throws SQLException {
         Vozilo v = new Vozilo();

@@ -2,6 +2,7 @@ package rs.projekat379.service;
 
 import java.sql.Connection;
 import java.sql.SQLException;
+import java.sql.SQLIntegrityConstraintViolationException;
 import java.time.Year;
 import java.util.List;
 import java.util.Set;
@@ -84,6 +85,56 @@ public class VoziloService {
                 c.rollback();
                 throw e;
             }
+        } catch (SQLException e) {
+            throw new IllegalStateException("Greska pri radu sa bazom", e);
+        }
+    }
+
+    public Vozilo izmeni(long id, VoziloZahtev z) {
+        validiraj(z);
+        String registracija = z.getRegistracija().trim().toUpperCase();
+        try (Connection c = Baza.izvor().getConnection()) {
+            c.setAutoCommit(false);
+            try {
+                Vozilo v = dao.nadjiPoIdZakljucaj(c, id)
+                    .orElseThrow(() -> new NijePronadjenoException(
+                        "Vozilo sa id " + id + " ne postoji"));
+                if (dao.postojiRegistracijaOsimVozila(c, registracija, id)) {
+                    throw new KonfliktException("Vozilo sa registracijom " + registracija + " vec postoji");
+                }
+                v.setRegistracija(registracija);
+                v.setMarka(z.getMarka().trim());
+                v.setModel(z.getModel().trim());
+                v.setKategorija(z.getKategorija().trim().toUpperCase());
+                v.setGodinaProizvodnje(z.getGodinaProizvodnje());
+                dao.azurirajPodatke(c, v);
+                Vozilo sacuvano = dao.nadjiPoId(c, id).orElseThrow();
+                c.commit();
+                return sacuvano;
+            } catch (RuntimeException | SQLException e) {
+                c.rollback();
+                throw e;
+            }
+        } catch (SQLException e) {
+            throw new IllegalStateException("Greska pri radu sa bazom", e);
+        }
+    }
+
+    public void obrisi(long id) {
+        try (Connection c = Baza.izvor().getConnection()) {
+            c.setAutoCommit(false);
+            try {
+                dao.nadjiPoIdZakljucaj(c, id)
+                    .orElseThrow(() -> new NijePronadjenoException(
+                        "Vozilo sa id " + id + " ne postoji"));
+                dao.obrisi(c, id);
+                c.commit();
+            } catch (RuntimeException | SQLException e) {
+                c.rollback();
+                throw e;
+            }
+        } catch (SQLIntegrityConstraintViolationException e) {
+            throw new KonfliktException("Vozilo ima rezervacije ili servise i ne moze se obrisati");
         } catch (SQLException e) {
             throw new IllegalStateException("Greska pri radu sa bazom", e);
         }

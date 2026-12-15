@@ -1,9 +1,11 @@
 package rs.projekat379.rest;
 
 import jakarta.ws.rs.Consumes;
+import jakarta.ws.rs.DELETE;
 import jakarta.ws.rs.DefaultValue;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.POST;
+import jakarta.ws.rs.PUT;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.PathParam;
 import jakarta.ws.rs.Produces;
@@ -48,5 +50,19 @@ public class VoziloResource {
         Vozilo v = servis.dodaj(zahtev);
         URI lokacija = uriInfo.getAbsolutePathBuilder().path(String.valueOf(v.getId())).build();
         return Response.created(lokacija).entity(VoziloDto.iz(v)).build();
+    }
+
+    @PUT
+    @Path("/{id}")
+    @Consumes(MediaType.APPLICATION_JSON)
+    public VoziloDto izmeni(@PathParam("id") long id, VoziloZahtev zahtev) {
+        return VoziloDto.iz(servis.izmeni(id, zahtev));
+    }
+
+    @DELETE
+    @Path("/{id}")
+    public Response obrisi(@PathParam("id") long id) {
+        servis.obrisi(id);
+        return Response.noContent().build();
     }
 }

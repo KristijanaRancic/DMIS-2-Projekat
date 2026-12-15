@@ -6,10 +6,15 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 import rs.projekat379.model.Rezervacija;
 
 public class RezervacijaDao {
+
+    private static final String KOLONE =
+        "id, vozilo_id, korisnik_id, termin_od, termin_do, status, kilometraza_pri_vracanju";
 
     public long brojPreklapanja(Connection c, long voziloId,
                                 LocalDateTime terminOd, LocalDateTime terminDo) throws SQLException {
@@ -55,8 +60,7 @@ public class RezervacijaDao {
     }
 
     public Optional<Rezervacija> nadjiPoId(Connection c, long id) throws SQLException {
-        String sql = "SELECT id, vozilo_id, korisnik_id, termin_od, termin_do, status, "
-                + "kilometraza_pri_vracanju FROM rezervacija WHERE id = ?";
+        String sql = "SELECT " + KOLONE + " FROM rezervacija WHERE id = ?";
         try (PreparedStatement ps = c.prepareStatement(sql)) {
             ps.setLong(1, id);
             try (ResultSet rs = ps.executeQuery()) {
@@ -67,7 +71,39 @@ public class RezervacijaDao {
             }
         }
     }
-    
+
+    public List<Rezervacija> lista(Connection c, Long korisnikId, Long voziloId, String status,
+                                   int page, int size) throws SQLException {
+        List<Object> parametri = new ArrayList<>();
+        String uslov = napraviUslov(korisnikId, voziloId, status, parametri);
+        String sql = "SELECT " + KOLONE + " FROM rezervacija" + uslov + " ORDER BY id LIMIT ? OFFSET ?";
+        try (PreparedStatement ps = c.prepareStatement(sql)) {
+            int i = postaviParametre(ps, parametri);
+            ps.setInt(i++, size);
+            ps.setInt(i, page * size);
+            try (ResultSet rs = ps.executeQuery()) {
+                List<Rezervacija> rezultat = new ArrayList<>();
+                while (rs.next()) {
+                    rezultat.add(izReda(rs));
+                }
+                return rezultat;
+            }
+        }
+    }
+
+    public long broji(Connection c, Long korisnikId, Long voziloId, String status) throws SQLException {
+        List<Object> parametri = new ArrayList<>();
+        String uslov = napraviUslov(korisnikId, voziloId, status, parametri);
+        String sql = "SELECT COUNT(*) FROM rezervacija" + uslov;
+        try (PreparedStatement ps = c.prepareStatement(sql)) {
+            postaviParametre(ps, parametri);
+            try (ResultSet rs = ps.executeQuery()) {
+                rs.next();
+                return rs.getLong(1);
+            }
+        }
+    }
+
     public boolean otkazi(Connection c, long id) throws SQLException {
         String sql = "UPDATE rezervacija SET status = 'OTKAZANA' WHERE id = ? AND status = 'AKTIVNA'";
         try (PreparedStatement ps = c.prepareStatement(sql)) {
@@ -84,6 +120,31 @@ public class RezervacijaDao {
             ps.setLong(2, id);
             return ps.executeUpdate() == 1;
         }
+    }
+
+    private String napraviUslov(Long korisnikId, Long voziloId, String status, List<Object> parametri) {
+        List<String> uslovi = new ArrayList<>();
+        if (korisnikId != null) {
+            uslovi.add("korisnik_id = ?");
+            parametri.add(korisnikId);
+        }
+        if (voziloId != null) {
+            uslovi.add("vozilo_id = ?");
+            parametri.add(voziloId);
+        }
+        if (status != null) {
+            uslovi.add("status = ?");
+            parametri.add(status);
+        }
+        return uslovi.isEmpty() ? "" : " WHERE " + String.join(" AND ", uslovi);
+    }
+
+    private int postaviParametre(PreparedStatement ps, List<Object> parametri) throws SQLException {
+        int i = 1;
+        for (Object p : parametri) {
+            ps.setObject(i++, p);
+        }
+        return i;
     }
 
     private Rezervacija izReda(ResultSet rs) throws SQLException {
