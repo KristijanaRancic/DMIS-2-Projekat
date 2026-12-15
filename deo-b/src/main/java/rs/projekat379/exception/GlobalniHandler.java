@@ -10,11 +10,13 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.context.request.WebRequest;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
+import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 @RestControllerAdvice
 public class GlobalniHandler extends ResponseEntityExceptionHandler {
@@ -50,6 +52,22 @@ public class GlobalniHandler extends ResponseEntityExceptionHandler {
                 .collect(Collectors.joining("; "));
         return handleExceptionInternal(ex, problem(400, "NEVALIDAN_ZAHTEV", poruka),
                 headers, HttpStatus.BAD_REQUEST, request);
+    }
+
+    @Override
+    protected ResponseEntity<Object> handleHttpMessageNotReadable(HttpMessageNotReadableException ex,
+            HttpHeaders headers, HttpStatusCode status, WebRequest request) {
+        return handleExceptionInternal(ex,
+                problem(400, "NEVALIDAN_ZAHTEV", "Neispravan JSON ili format polja u telu zahteva"),
+                headers, HttpStatus.BAD_REQUEST, request);
+    }
+
+    @Override
+    protected ResponseEntity<Object> handleNoResourceFoundException(NoResourceFoundException ex,
+            HttpHeaders headers, HttpStatusCode status, WebRequest request) {
+        return handleExceptionInternal(ex,
+                problem(404, "NIJE_PRONADJENO", "Resurs nije pronadjen"),
+                headers, HttpStatus.NOT_FOUND, request);
     }
 
     private static ProblemDetail problem(int status, String oznaka, String poruka) {
