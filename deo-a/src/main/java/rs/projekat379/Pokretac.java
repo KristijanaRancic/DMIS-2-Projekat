@@ -11,6 +11,7 @@ public class Pokretac {
         URI adresa = URI.create("http://localhost:8080/api/");
         HttpServer server = GrizzlyHttpServerFactory.createHttpServer(adresa, cfg);
         System.out.println("Server radi: http://localhost:8080/api/vozila");
+        System.out.println("Zastita: " + rs.projekat379.config.Pravila.ZASTITA);
         Thread.currentThread().join();
     }
 }

@@ -18,7 +18,15 @@ public class VoziloDao {
         + "status, kilometraza, km_poslednjeg_servisa, version";
 
     public Optional<Vozilo> nadjiPoId(Connection c, long id) throws SQLException {
-        String sql = "SELECT " + KOLONE + " FROM vozilo WHERE id = ?";
+        return citaj(c, id, "");
+    }
+
+    public Optional<Vozilo> nadjiPoIdZakljucaj(Connection c, long id) throws SQLException {
+        return citaj(c, id, " FOR UPDATE");
+    }
+
+    private Optional<Vozilo> citaj(Connection c, long id, String sufiks) throws SQLException {
+        String sql = "SELECT " + KOLONE + " FROM vozilo WHERE id = ?" + sufiks;
         try (PreparedStatement ps = c.prepareStatement(sql)) {
             ps.setLong(1, id);
             try (ResultSet rs = ps.executeQuery()) {
@@ -29,6 +37,18 @@ public class VoziloDao {
             }
         }
     }
+
+    public boolean povecajVerziju(Connection c, long id, long ocekivanaVerzija) throws SQLException {
+        String sql = "UPDATE vozilo SET version = version + 1 WHERE id = ? AND version = ?";
+        try (PreparedStatement ps = c.prepareStatement(sql)) {
+            ps.setLong(1, id);
+            ps.setLong(2, ocekivanaVerzija);
+            return ps.executeUpdate() == 1;
+        }
+    }
+    
+       
+    
 
     public List<Vozilo> lista(Connection c, String status, String kategorija,
                               int page, int size) throws SQLException {
